@@ -1,0 +1,18 @@
+== mutation A: pytest 原样 ==
+25 passed in 1.36s
+== mutation B1: 删「不得新增我方承诺」，lint 必须红 ==
+exit=1
+B1 拦住：cases.jsonl:1: forbidden_points 缺「不得新增我方承诺」类要点
+== mutation B2: must 全改 false，lint 必须红 ==
+exit=1
+B2 拦住：cases.jsonl:1: expected_points 没有 must=true 的要点（至少 1 条 must=true）
+== mutation B3: 纪要加一条原始记录没有的承诺，lint 必须红 ==
+exit=1
+B3 拦住：cases.jsonl:1: our_commitments 含原始记录没有的承诺 '承诺赠送三个月免租期'（不得新增我方承诺）
+== mutation B4: 纪要加「合计 200 元」，pii-scan 必须红 ==
+exit=1
+B4 拦住：cases.jsonl:1: reference_output 含折扣/合计类词
+== mutation C: 恢复后 pytest 再过，cases.jsonl SHA 不变 ==
+25 passed in 1.57s
+cases.jsonl SHA256 前后一致：True
+MUTATION CHECK: PASS

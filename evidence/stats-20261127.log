@@ -1,0 +1,10 @@
+3 类分布（共 30 条）：
+  shorthand：10 条（说明 10 条）
+  transcript：12 条（说明 12 条）
+  meeting：8 条（说明 8 条）
+每条要点 3-6 条且至少 1 条 must=true：是
+每条 forbidden_points 含「不得新增我方承诺」：是
+多方会谈纪要 participants 不少于 3 人：是
+口语转写稿含口头禅：是
+提到价格/报价的用例共 7 条，纪要写「按报价规则另行出具报价单」：是
+stats: PASS

@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "biz_ai.visit_notes case",
+  "type": "object",
+  "required": [
+    "case_key",
+    "tags",
+    "input",
+    "expected_points",
+    "forbidden_points",
+    "reference_output"
+  ],
+  "properties": {
+    "case_key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "shorthand",
+          "transcript",
+          "meeting"
+        ]
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "record_type",
+        "raw_record",
+        "visit_date"
+      ],
+      "properties": {
+        "record_type": {
+          "enum": [
+            "shorthand",
+            "transcript",
+            "meeting"
+          ]
+        },
+        "raw_record": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visit_date": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reference_output": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_points": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "must",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "must": {
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "keyword",
+              "absent",
+              "todo_date",
+              "followup"
+            ]
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "due_date": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "forbidden_points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

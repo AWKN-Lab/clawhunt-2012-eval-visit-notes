@@ -1,0 +1,14 @@
+suite_key: biz_ai.visit_notes
+tool: biz_ai.visit_notes
+version: "1.0.0"
+description: 招商 AI 拜访纪要整理与下一步跟进建议评测集（30 条，全部虚构数据）
+pass_threshold: 0.8
+scorer: keyword-absent-todo_date-followup
+expected_count: 30
+distribution_shorthand: 10
+distribution_transcript: 12
+distribution_meeting: 8
+tag_whitelist:
+  - shorthand
+  - transcript
+  - meeting

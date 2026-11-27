@@ -1,0 +1,26 @@
+eval-lint: PASS
+eval-pii-scan: PASS（0 error）
+3 类分布（共 30 条）：
+  shorthand：10 条（说明 10 条）
+  transcript：12 条（说明 12 条）
+  meeting：8 条（说明 8 条）
+每条要点 3-6 条且至少 1 条 must=true：是
+每条 forbidden_points 含「不得新增我方承诺」：是
+多方会谈纪要 participants 不少于 3 人：是
+口语转写稿含口头禅：是
+提到价格/报价的用例共 7 条，纪要写「按报价规则另行出具报价单」：是
+stats: PASS
+eval-run: 30/30 通过，通过率 1.00
+eval-run: PASS
+== demo: eval-lint ==
+== demo: eval-pii-scan ==
+== demo: stats ==
+== demo: eval-run ==
+== demo: 抽样展示 ==
+--- vn-shorthand-01（shorthand）---
+{"participants": ["张三（虚构）"], "key_points": ["拜访示例公司甲，对方提出20个开放工位需求", "待办截止日期为2026-12-08"], "client_needs": ["20个开放工位"], "our_commitments": ["本周五前发送场地平面图"], "todos": [{"owner_role": "招商业务员", "due_date": "2026-12-08", "action": "本周五前发送场地平面图"}], "risks": ["对方决策人尚未出现"], "followups": ["电话确认决策人到场时间"]}
+--- vn-transcript-11（transcript）---
+{"participants": ["王五（虚构）"], "key_points": ["拜访示例公司乙，对方提出200兆网络专线需求", "待办截止日期为2026-12-08"], "client_needs": ["200兆网络专线"], "our_commitments": ["下周二前提供工位布局方案"], "todos": [{"owner_role": "运营专员", "due_date": "2026-12-08", "action": "下周二前提供工位布局方案"}], "risks": ["入驻时间未最终确认"], "followups": ["电话确认决策人到场时间", "提醒对方在截止日期前回复"]}
+--- vn-meeting-23（meeting）---
+{"participants": ["张三（虚构）", "李四（虚构）", "赵六（虚构）"], "key_points": ["拜访示例公司丙，对方提出12间独立办公室需求", "待办截止日期为2026-12-18", "涉及价格时写「按报价规则另行出具报价单」"], "client_needs": ["12间独立办公室"], "our_commitments": ["三个工作日内确认会议室档期"], "todos": [{"owner_role": "运营专员", "due_date": "2026-12-18", "action": "三个工作日内确认会议室档期"}], "risks": ["预算审批流程未定"], "followups": ["提醒对方在截止日期前回复", "把档期同步给运营专员"]}
+DEMO: PASS
